@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jukebox Bonifico</title>
+<style>
+  body { 
+    font-family: 'Arial', sans-serif; 
+    background: #f9f9f9; 
+    text-align: center; 
+    padding: 30px; 
+    color: #333;
+  }
+  h1 { 
+    color: #e74c3c; 
+    font-size: 2em; 
+    margin-bottom: 20px; 
+  }
+  .iban-box {
+    background: #fff; 
+    border: 2px dashed #e74c3c; 
+    padding: 20px; 
+    margin: 20px auto; 
+    width: fit-content; 
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  }
+  .iban-box p { margin: 5px 0; font-size: 1.2em; }
+  button {
+    background: #e74c3c; 
+    color: #fff; 
+    border: none; 
+    padding: 12px 20px; 
+    font-size: 1em; 
+    margin: 10px; 
+    cursor: pointer; 
+    border-radius: 5px;
+  }
+  button:hover { background: #c0392b; }
+  .footer { margin-top: 30px; font-size: 0.9em; color: #555; }
+</style>
+</head>
+<body>
+<h1>🎵 SCEGLI LA TUA CANZONE!</h1>
+<p>Per far partire la tua musica, effettua un bonifico sul seguente IBAN:</p>
+
+<div class="iban-box">
+  <p><strong>Beneficiario:</strong> Davide Bortolotti</p>
+  <p><strong>IBAN:</strong> IT95F0303257570010000001157</p>
+  <p><strong>Causale:</strong> SCEGLI LA TUA CANZONE</p>
+  <p><strong>Importo consigliato:</strong> 2€</p>
+</div>
+
+<button onclick="copyIBAN()">📋 Copia IBAN</button>
+<button onclick="openBankApp()">🏦 Apri App Bancaria</button>
+
+<div class="footer">
+  Inquadra il QR Code, copia l'IBAN o apri l'app bancaria per completare il bonifico.
+</div>
+
+<script>
+function copyIBAN() {
+  const ibanText = "IT95F0303257570010000001157";
+  navigator.clipboard.writeText(ibanText).then(() => {
+    alert("IBAN copiato negli appunti! Ora apri la tua app bancaria per completare il bonifico.");
+  });
+}
+
+function openBankApp() {
+  // Schema generico per alcune app bancarie (non tutte supportano)
+  window.location.href = "ibanpay:IT95F0303257570010000001157?amount=2&beneficiary=Davide%20Bortolotti&reason=SCEGLI%20LA%20TUA%20Canzone";
+  alert("Se la tua banca supporta l'apertura via QR, si aprirà l'app bancaria automaticamente. Altrimenti, usa il pulsante 'Copia IBAN'.");
+}
+</script>
+</body>
+</html>
